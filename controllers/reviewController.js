@@ -24,7 +24,7 @@ const getAllReviews = asyncHandler(async (req, res, next) => {
 
     query = query.skip(skip).limit(limit);
 
-    const reviews = await query.populate('product', 'name price');
+    const reviews = await query.populate('product', 'name price').populate('user', 'name');
 
     const totalQuery = req.params.productId
         ? { product: req.params.productId, isActive: true }

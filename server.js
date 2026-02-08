@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const { connectDB, closeDB } = require('./config');
-const { authRoutes, productRoutes, reviewRoutes } = require('./routes');
+const { authRoutes, productRoutes, reviewRoutes, orderRoutes } = require('./routes');
 const {
     errorHandler,
     notFound,
@@ -25,10 +25,13 @@ if (process.env.NODE_ENV === 'development') {
     app.use(requestLogger);
 }
 
-app.use(rateLimiter(100, 15 * 60 * 1000));
+app.use(rateLimiter(10000, 15 * 60 * 1000));
 
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Serve static files from public directory
+app.use(express.static('public'));
 
 app.get('/health', (req, res) => {
     res.status(200).json({
@@ -74,6 +77,14 @@ app.get('/api', (req, res) => {
                 delete: 'DELETE /api/reviews/:id (Owner/Admin)',
                 myReviews: 'GET /api/reviews/my-reviews (Auth)',
                 voteHelpful: 'PUT /api/reviews/:id/helpful (Auth)'
+            },
+            orders: {
+                create: 'POST /api/orders (Auth)',
+                getAll: 'GET /api/orders (Admin)',
+                myOrders: 'GET /api/orders/my-orders (Auth)',
+                getOne: 'GET /api/orders/:id (Auth)',
+                updateStatus: 'PUT /api/orders/:id (Admin)',
+                delete: 'DELETE /api/orders/:id (Admin)'
             }
         }
     });
@@ -82,6 +93,7 @@ app.get('/api', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/reviews', reviewRoutes);
+app.use('/api/orders', orderRoutes);
 
 app.use(notFound);
 

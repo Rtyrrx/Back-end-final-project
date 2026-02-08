@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOLITH — Archive Index</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="shop-page">
+
+    <div class="sp-surface">
+
+        <div class="sp-topbar">
+            <div class="sp-topbar__left">
+                <span class="sp-topbar__brand">MONOLITH</span>
+            </div>
+            <div class="sp-topbar__center">
+                <span class="sp-topbar__info" id="spTime"></span>
+                <span class="sp-topbar__info">Astana, KZ</span>
+                <span class="sp-topbar__info" id="spProgress">00%</span>
+            </div>
+            <div class="sp-topbar__right">
+                <a href="index.html" class="sp-topbar__link">1. Index</a>
+                <a href="checkout.html" class="sp-topbar__link" id="cartNav" style="display:none;">2. Cart <span
+                        id="cartCount"></span></a>
+                <a href="orders.html" class="sp-topbar__link" id="ordersNav" style="display:none;">3. Orders</a>
+                <a href="admin.html" class="sp-topbar__link" id="adminNav" style="display:none;">4. Admin</a>
+                <a href="auth.html" class="sp-topbar__link" id="loginNav">Sign In</a>
+                <a href="profile.html" class="sp-topbar__link" id="profileNav" style="display:none;"><span
+                        id="userName"></span></a>
+                <span class="sp-topbar__dot">&bull;</span>
+            </div>
+        </div>
+
+        <div class="sp-title-row">
+            <h1 class="sp-title-row__masthead">Monoliths</h1>
+            <span class="sp-title-row__index">0_37</span>
+        </div>
+
+        <div class="sp-controls-row">
+            <div class="sp-controls-row__left">
+                <button class="sp-toggle" id="viewToggle" type="button">
+                    <span class="sp-toggle__option sp-toggle__option--active" data-val="img">IMG</span>
+                    <span class="sp-toggle__slash">/</span>
+                    <span class="sp-toggle__option" data-val="txt">TXT</span>
+                </button>
+                <input type="search" id="searchInput" class="sp-search" placeholder="SEARCH"
+                    aria-label="Search archive">
+                <select id="sortSelect" class="sp-select" aria-label="Sort">
+                    <option value="">SORT</option>
+                    <option value="price-asc">Price ↑</option>
+                    <option value="price-desc">Price ↓</option>
+                    <option value="rating">Top Rated</option>
+                    <option value="newest">Newest</option>
+                </select>
+                <select id="categoryFilter" class="sp-select" aria-label="Filter by category">
+                    <option value="">ALL</option>
+                </select>
+            </div>
+            <div class="sp-controls-row__right">
+                <span class="sp-controls-row__label">VIEW</span>
+                <input type="range" id="viewSlider" class="sp-slider" min="2" max="5" value="4" step="1">
+            </div>
+        </div>
+
+        <div id="productsGrid" class="sp-grid sp-grid--4"></div>
+
+        <div class="sp-footer">
+            <p>&copy; 2026 MONOLITH &mdash; Final Project by Bek Madias (SE-2430)</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script src="products.js"></script>
+
+</body>
+
+</html>

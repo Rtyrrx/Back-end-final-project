@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOLITH — Profile</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="profile-page-v2">
+
+    <div class="sp-surface">
+
+        <div class="sp-topbar">
+            <div class="sp-topbar__left">
+                <span class="sp-topbar__brand">MONOLITH</span>
+            </div>
+            <div class="sp-topbar__center">
+                <span class="sp-topbar__info pp-time"></span>
+                <span class="sp-topbar__info">Account</span>
+            </div>
+            <div class="sp-topbar__right">
+                <a href="index.html" class="sp-topbar__link">1. Index</a>
+                <a href="checkout.html" class="sp-topbar__link" id="cartNav" style="display:none;">2. Cart <span
+                        id="cartCount"></span></a>
+                <a href="orders.html" class="sp-topbar__link" id="ordersNav" style="display:none;">3. Orders</a>
+                <a href="admin.html" class="sp-topbar__link" id="adminNav" style="display:none;">4. Admin</a>
+                <a href="auth.html" class="sp-topbar__link" id="loginNav">Sign In</a>
+                <a href="profile.html" class="sp-topbar__link" id="profileNav" style="display:none;"><span
+                        id="userName"></span></a>
+                <span class="sp-topbar__dot">&bull;</span>
+            </div>
+        </div>
+
+        <div class="sp-title-row">
+            <h1 class="sp-title-row__masthead" id="profileName">Profile</h1>
+            <button class="ap-btn ap-btn--ghost" onclick="logout()">SIGN OUT</button>
+        </div>
+
+        <div class="pp-section">
+            <span class="pp-section__title">ACCOUNT DETAILS</span>
+            <div class="pp-info-grid">
+                <div class="pp-info-row">
+                    <span class="pp-info-row__label">NAME</span>
+                    <span class="pp-info-row__value" id="displayName">—</span>
+                </div>
+                <div class="pp-info-row">
+                    <span class="pp-info-row__label">EMAIL</span>
+                    <span class="pp-info-row__value" id="displayEmail">—</span>
+                </div>
+                <div class="pp-info-row">
+                    <span class="pp-info-row__label">ROLE</span>
+                    <span class="pp-info-row__value" id="displayRole">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="pp-section">
+            <span class="pp-section__title">RECENT ORDERS</span>
+            <div id="recentOrders"></div>
+        </div>
+
+        <div class="sp-footer">
+            <p>&copy; 2026 MONOLITH</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script src="profile.js"></script>
+
+</body>
+
+</html>

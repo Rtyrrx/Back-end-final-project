@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOLITH — Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-page">
+
+    <div class="sp-surface">
+
+        <div class="sp-topbar">
+            <div class="sp-topbar__left">
+                <span class="sp-topbar__brand">MONOLITH</span>
+            </div>
+            <div class="sp-topbar__center">
+                <span class="sp-topbar__info ap-time"></span>
+                <span class="sp-topbar__info">Admin Console</span>
+            </div>
+            <div class="sp-topbar__right">
+                <a href="index.html" class="sp-topbar__link">1. Index</a>
+                <a href="checkout.html" class="sp-topbar__link" id="cartNav" style="display:none;">2. Cart <span
+                        id="cartCount"></span></a>
+                <a href="orders.html" class="sp-topbar__link" id="ordersNav" style="display:none;">3. Orders</a>
+                <a href="admin.html" class="sp-topbar__link">4. Admin</a>
+                <a href="profile.html" class="sp-topbar__link" id="profileNav" style="display:none;"><span
+                        id="userName"></span></a>
+                <span class="sp-topbar__dot">&bull;</span>
+            </div>
+        </div>
+
+        <div class="sp-title-row">
+            <h1 class="sp-title-row__masthead">Dashboard</h1>
+            <span class="sp-title-row__index">ADM</span>
+        </div>
+
+        <div class="ap-stats">
+            <div class="ap-stat">
+                <span class="ap-stat__value" id="totalProducts">0</span>
+                <span class="ap-stat__label">PRODUCTS</span>
+            </div>
+            <div class="ap-stat">
+                <span class="ap-stat__value" id="totalOrders">0</span>
+                <span class="ap-stat__label">ORDERS</span>
+            </div>
+            <div class="ap-stat">
+                <span class="ap-stat__value" id="totalUsers">0</span>
+                <span class="ap-stat__label">USERS</span>
+            </div>
+            <div class="ap-stat">
+                <span class="ap-stat__value" id="totalReviews">0</span>
+                <span class="ap-stat__label">REVIEWS</span>
+            </div>
+        </div>
+
+        <div class="ap-section">
+            <div class="ap-section__header">
+                <span class="ap-section__title">PRODUCTS MANAGEMENT</span>
+                <button class="ap-btn" onclick="toggleAddProduct()">+ ADD</button>
+            </div>
+
+            <div id="addProductForm" style="display:none;">
+                <div class="ap-form-panel">
+                    <span class="ap-form-panel__title">NEW PRODUCT</span>
+                    <form id="productForm">
+                        <div class="ap-field">
+                            <label class="ap-field__label">NAME</label>
+                            <input type="text" id="productName" class="ap-field__input" required>
+                        </div>
+                        <div class="ap-field">
+                            <label class="ap-field__label">DESCRIPTION</label>
+                            <textarea id="productDescription" class="ap-field__input ap-field__textarea" rows="3"
+                                required></textarea>
+                        </div>
+                        <div class="ap-field-row">
+                            <div class="ap-field">
+                                <label class="ap-field__label">PRICE</label>
+                                <input type="number" id="productPrice" class="ap-field__input" step="0.01" required>
+                            </div>
+                            <div class="ap-field">
+                                <label class="ap-field__label">STOCK</label>
+                                <input type="number" id="productStock" class="ap-field__input" required>
+                            </div>
+                        </div>
+                        <div class="ap-field">
+                            <label class="ap-field__label">CATEGORY</label>
+                            <select id="productCategory" class="ap-field__input" required>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="books">Books</option>
+                                <option value="home">Home</option>
+                                <option value="sports">Sports</option>
+                                <option value="beauty">Beauty</option>
+                                <option value="toys">Toys</option>
+                                <option value="food">Food</option>
+                                <option value="weapon">Weapon</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="ap-field">
+                            <label class="ap-field__label">IMAGE URL</label>
+                            <input type="url" id="productImage" class="ap-field__input" placeholder="https://...">
+                        </div>
+                        <button type="submit" class="ap-btn ap-btn--wide">CREATE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="productsTable"></div>
+        </div>
+
+        <div class="ap-section">
+            <div class="ap-section__header">
+                <span class="ap-section__title">ALL ORDERS</span>
+            </div>
+            <div id="ordersTable"></div>
+        </div>
+
+        <div class="sp-footer">
+            <p>&copy; 2026 MONOLITH &mdash; Admin Console</p>
+        </div>
+
+    </div>
+
+    <div class="ap-modal-overlay" id="editProductModal">
+        <div class="ap-modal">
+            <div class="ap-modal__header">
+                <span class="ap-modal__title">EDIT PRODUCT</span>
+                <button class="ap-modal__close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editProductForm" class="ap-modal__body">
+                <input type="hidden" id="editProductId">
+                <div class="ap-field">
+                    <label class="ap-field__label">NAME</label>
+                    <input type="text" id="editName" class="ap-field__input" required>
+                </div>
+                <div class="ap-field">
+                    <label class="ap-field__label">DESCRIPTION</label>
+                    <textarea id="editDescription" class="ap-field__input ap-field__textarea" rows="3"
+                        required></textarea>
+                </div>
+                <div class="ap-field-row">
+                    <div class="ap-field">
+                        <label class="ap-field__label">PRICE</label>
+                        <input type="number" id="editPrice" class="ap-field__input" step="0.01" required>
+                    </div>
+                    <div class="ap-field">
+                        <label class="ap-field__label">STOCK</label>
+                        <input type="number" id="editStock" class="ap-field__input" required>
+                    </div>
+                </div>
+                <div class="ap-field">
+                    <label class="ap-field__label">CATEGORY</label>
+                    <select id="editCategory" class="ap-field__input" required>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="books">Books</option>
+                        <option value="home">Home</option>
+                        <option value="sports">Sports</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="toys">Toys</option>
+                        <option value="food">Food</option>
+                        <option value="weapon">Weapon</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="ap-field">
+                    <label class="ap-field__label">IMAGE URL</label>
+                    <input type="url" id="editImage" class="ap-field__input" placeholder="https://...">
+                </div>
+                <div class="ap-modal__actions">
+                    <button type="submit" class="ap-btn">SAVE</button>
+                    <button type="button" class="ap-btn ap-btn--ghost" onclick="closeEditModal()">CANCEL</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

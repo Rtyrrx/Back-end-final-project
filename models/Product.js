@@ -22,7 +22,7 @@ const ProductSchema = new mongoose.Schema(
             type: String,
             required: [true, 'Please provide a product category'],
             enum: {
-                values: ['electronics', 'clothing', 'books', 'home', 'sports', 'beauty', 'toys', 'food', 'other'],
+                values: ['electronics', 'clothing', 'books', 'home', 'sports', 'beauty', 'toys', 'food', 'weapon', 'other'],
                 message: 'Please select a valid category'
             }
         },
@@ -51,7 +51,7 @@ const ProductSchema = new mongoose.Schema(
         ],
         averageRating: {
             type: Number,
-            min: [1, 'Rating must be at least 1'],
+            min: [0, 'Rating cannot be negative'],
             max: [5, 'Rating cannot exceed 5'],
             default: 0
         },

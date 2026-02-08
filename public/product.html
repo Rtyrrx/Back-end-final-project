@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Detail – Product Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="item-detail-page">
+
+    <div class="id-topbar">
+        <div class="id-topbar__inner">
+            <div class="id-topbar__left">
+                <a href="index.html" class="id-topbar__link">Shop</a><span class="id-topbar__sep">, </span>
+                <a href="orders.html" class="id-topbar__link">Orders</a><span class="id-topbar__sep">, </span>
+                <a href="profile.html" class="id-topbar__link">Account</a>
+            </div>
+            <div class="id-topbar__right" id="idTopbarRight"></div>
+        </div>
+    </div>
+
+    <div class="id-container">
+        <div id="productLoading" style="padding:120px 0;text-align:center;color:#6B6B6B;font-size:13px;">Loading...
+        </div>
+    </div>
+
+    <div id="productContent" style="display:none;">
+
+        <div class="id-container">
+            <div class="id-thumbstrip" id="thumbStrip"></div>
+        </div>
+
+        <div class="id-container">
+            <div class="id-titlerow">
+                <div class="id-titlerow__left">
+                    <h1 class="id-titlerow__title" id="itemTitle"></h1>
+                </div>
+                <div class="id-titlerow__right">
+                    <a href="index.html" class="id-titlerow__close">Close</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="id-container">
+            <div class="id-rule"></div>
+        </div>
+
+        <div class="id-container">
+            <p class="id-description" id="itemDescription"></p>
+        </div>
+
+        <div class="id-container">
+            <div class="id-specs-cta">
+                <div class="id-specs-cta__left">
+                    <table class="id-specs" id="specsTable">
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="id-specs-cta__right">
+                    <button class="id-cta" id="orderBtn">Contact for purchase</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="id-container">
+            <div class="id-rule id-rule--bottom"></div>
+        </div>
+        <div class="id-container">
+            <div class="id-reviews" id="reviewsSection">
+                <div class="id-reviews__header">
+                    <h2 class="id-reviews__title">Reviews</h2>
+                    <span class="id-reviews__count" id="reviewCount"></span>
+                </div>
+
+                <div class="id-reviews__form-wrap" id="reviewFormWrap" style="display:none;">
+                    <form id="reviewForm" class="id-reviews__form">
+                        <div class="id-reviews__rating-input">
+                            <label class="id-reviews__form-label">RATING</label>
+                            <div class="id-reviews__stars-input" id="starsInput">
+                                <span class="id-reviews__star-btn" data-val="1">&#9733;</span>
+                                <span class="id-reviews__star-btn" data-val="2">&#9733;</span>
+                                <span class="id-reviews__star-btn" data-val="3">&#9733;</span>
+                                <span class="id-reviews__star-btn" data-val="4">&#9733;</span>
+                                <span class="id-reviews__star-btn" data-val="5">&#9733;</span>
+                            </div>
+                            <input type="hidden" id="reviewRating" value="0">
+                        </div>
+                        <div class="ap-field">
+                            <label class="ap-field__label">TITLE</label>
+                            <input type="text" id="reviewTitle" class="ap-field__input" required maxlength="100">
+                        </div>
+                        <div class="ap-field">
+                            <label class="ap-field__label">COMMENT</label>
+                            <textarea id="reviewComment" class="ap-field__input ap-field__textarea" required
+                                maxlength="1000" rows="4"></textarea>
+                        </div>
+                        <input type="hidden" id="editingReviewId" value="">
+                        <div class="id-reviews__form-actions">
+                            <button type="submit" class="id-reviews__submit-btn" id="reviewSubmitBtn">SUBMIT
+                                REVIEW</button>
+                            <button type="button" class="id-reviews__cancel-btn" id="reviewCancelBtn"
+                                style="display:none;" onclick="cancelEdit()">CANCEL</button>
+                        </div>
+                    </form>
+                </div>
+
+                <button class="id-reviews__write-btn" id="writeReviewBtn" style="display:none;"
+                    onclick="toggleReviewForm()">WRITE A REVIEW</button>
+
+                <div class="co-divider"></div>
+
+                <div id="reviewsList"></div>
+            </div>
+        </div>
+
+        <div class="id-container">
+            <div class="id-nextitem" id="nextItem" style="display:none;">
+                <a href="#" class="id-nextitem__link" id="nextItemLink">
+                    <span class="id-nextitem__label">Next item</span>
+                    <span class="id-nextitem__name" id="nextItemName"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Complete Order</h3>
+                <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+            </div>
+            <form id="orderForm" class="modal-body">
+                <input type="hidden" id="orderProductId">
+                <p id="orderProductName" style="margin-bottom:16px;color:#666;"></p>
+                <div class="form-group">
+                    <label class="form-label">Quantity</label>
+                    <input type="number" id="quantity" class="form-input" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Street Address</label>
+                    <input type="text" id="street" class="form-input" required>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group">
+                        <label class="form-label">City</label>
+                        <input type="text" id="city" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Zip Code</label>
+                        <input type="text" id="zipCode" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <select id="paymentMethod" class="form-select" required>
+                        <option value="card">Credit Card</option>
+                        <option value="cash">Cash on Delivery</option>
+                        <option value="paypal">PayPal</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn--primary" style="width:100%;">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="product-detail.js"></script>
+</body>
+
+</html>

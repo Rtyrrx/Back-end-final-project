@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOLITH — Orders</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="orders-page-v2">
+
+    <div class="sp-surface">
+
+        <div class="sp-topbar">
+            <div class="sp-topbar__left">
+                <span class="sp-topbar__brand">MONOLITH</span>
+            </div>
+            <div class="sp-topbar__center">
+                <span class="sp-topbar__info">Order History</span>
+            </div>
+            <div class="sp-topbar__right">
+                <a href="index.html" class="sp-topbar__link">1. Index</a>
+                <a href="checkout.html" class="sp-topbar__link" id="cartNav" style="display:none;">2. Cart <span
+                        id="cartCount"></span></a>
+                <a href="orders.html" class="sp-topbar__link">3. Orders</a>
+                <a href="admin.html" class="sp-topbar__link" id="adminNav" style="display:none;">4. Admin</a>
+                <a href="auth.html" class="sp-topbar__link" id="loginNav">Sign In</a>
+                <a href="profile.html" class="sp-topbar__link" id="profileNav" style="display:none;"><span
+                        id="userName"></span></a>
+                <span class="sp-topbar__dot">&bull;</span>
+            </div>
+        </div>
+
+        <div class="sp-title-row">
+            <h1 class="sp-title-row__masthead">My Orders</h1>
+            <span class="sp-title-row__index" id="orderCount">0</span>
+        </div>
+
+        <div id="loading" class="or-loading" style="display:none;">Loading...</div>
+
+        <div id="ordersContainer"></div>
+
+        <div class="sp-footer">
+            <p>&copy; 2026 MONOLITH &mdash; Final Project by Bek Madias (SE-2430)</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script src="orders.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONOLITH — Sign In</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-page-v2">
+
+    <div class="sp-surface">
+
+        <div class="sp-topbar">
+            <div class="sp-topbar__left">
+                <span class="sp-topbar__brand">MONOLITH</span>
+            </div>
+            <div class="sp-topbar__center">
+                <span class="sp-topbar__info">Authentication</span>
+            </div>
+            <div class="sp-topbar__right">
+                <a href="index.html" class="sp-topbar__link">1. Index</a>
+                <a href="checkout.html" class="sp-topbar__link" id="cartNav" style="display:none;">2. Cart <span
+                        id="cartCount"></span></a>
+                <a href="orders.html" class="sp-topbar__link" id="ordersNav" style="display:none;">3. Orders</a>
+                <a href="admin.html" class="sp-topbar__link" id="adminNav" style="display:none;">4. Admin</a>
+                <a href="profile.html" class="sp-topbar__link" id="profileNav" style="display:none;"><span
+                        id="userName"></span></a>
+                <span class="sp-topbar__dot">&bull;</span>
+            </div>
+        </div>
+
+        <div class="sp-title-row">
+            <h1 class="sp-title-row__masthead">Sign In</h1>
+            <span class="sp-title-row__index">AUTH</span>
+        </div>
+
+        <div class="au-container">
+
+            <div class="au-tabs">
+                <button class="au-tabs__btn au-tabs__btn--active" onclick="switchTab('login')">Sign In</button>
+                <button class="au-tabs__btn" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <div id="loginTab" class="au-content au-content--active">
+                <div id="loginError" class="au-alert au-alert--error" style="display:none;"></div>
+                <form id="loginForm">
+                    <div class="ap-field">
+                        <label class="ap-field__label">EMAIL</label>
+                        <input type="email" id="loginEmail" class="ap-field__input" required>
+                    </div>
+                    <div class="ap-field">
+                        <label class="ap-field__label">PASSWORD</label>
+                        <input type="password" id="loginPassword" class="ap-field__input" required>
+                    </div>
+                    <button type="submit" class="au-btn">SIGN IN</button>
+                </form>
+            </div>
+
+            <div id="registerTab" class="au-content" style="display:none;">
+                <div id="registerError" class="au-alert au-alert--error" style="display:none;"></div>
+                <div id="registerSuccess" class="au-alert au-alert--success" style="display:none;"></div>
+                <form id="registerForm">
+                    <div class="ap-field">
+                        <label class="ap-field__label">NAME</label>
+                        <input type="text" id="registerName" class="ap-field__input" required>
+                    </div>
+                    <div class="ap-field">
+                        <label class="ap-field__label">EMAIL</label>
+                        <input type="email" id="registerEmail" class="ap-field__input" required>
+                    </div>
+                    <div class="ap-field">
+                        <label class="ap-field__label">PASSWORD</label>
+                        <input type="password" id="registerPassword" class="ap-field__input" minlength="6" required>
+                    </div>
+                    <button type="submit" class="au-btn">CREATE ACCOUNT</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="sp-footer">
+            <p>&copy; 2026 MONOLITH &mdash; Final Project by Bek Madias (SE-2430)</p>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

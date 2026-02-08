@@ -1,0 +1,84 @@
+// ================================
+// DESIGN SYSTEM VARIABLES
+// Based on style.json
+// ================================
+
+// Colors - Minimal Palette
+$bg-primary: #FAFAF8;
+$bg-secondary: #F2F2EE;
+$surface: #FFFFFF;
+
+$text-primary: #111111;
+$text-secondary: #4B4B4B;
+$text-muted: #7A7A7A;
+
+$border: #E6E6E0;
+$divider: #ECECE6;
+
+$accent: #1A1A1A;
+
+// Typography
+$font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;
+
+$h1-size: 64px;
+$h1-weight: 600;
+$h1-tracking: -0.02em;
+$h1-line-height: 1.05;
+
+$h2-size: 44px;
+$h2-weight: 600;
+$h2-tracking: -0.02em;
+$h2-line-height: 1.1;
+
+$h3-size: 30px;
+$h3-weight: 600;
+$h3-tracking: -0.01em;
+$h3-line-height: 1.15;
+
+$body-size: 16px;
+$body-weight: 400;
+$body-line-height: 1.6;
+
+$small-size: 14px;
+$small-line-height: 1.5;
+
+$meta-size: 12px;
+$meta-weight: 500;
+$meta-tracking: 0.08em;
+
+// Spacing (8px base unit)
+$base-unit: 8px;
+
+$space-xs: $base-unit; // 8px
+$space-sm: $base-unit * 1.5; // 12px
+$space-md: $base-unit * 2.5; // 20px
+$space-lg: $base-unit * 4; // 32px
+$space-xl: $base-unit * 6; // 48px
+$space-2xl: $base-unit * 10; // 80px
+
+$page-padding-desktop: 64px;
+$page-padding-tablet: 32px;
+$page-padding-mobile: 20px;
+
+// Layout
+$container-max-width: 1280px;
+$grid-gutter: 24px;
+
+// Border Radius
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+
+// Transitions
+$transition-fast: 120ms ease;
+$transition-normal: 180ms ease;
+$transition-slow: 240ms ease;
+
+// Header
+$header-height: 72px;
+
+// Responsive Breakpoints
+$mobile: 640px;
+$tablet: 768px;
+$desktop: 1024px;
+$wide: 1280px;
